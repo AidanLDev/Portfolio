@@ -8,6 +8,11 @@
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "platformAutomerge": true,
+  "postUpgradeTasks": {
+    "commands": ["bash scripts/renovate-post-upgrade.sh"],
+    "fileFilters": ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css}"],
+    "executionMode": "branch"
+  },
   "packageRules": [
     {
       "description": "One PR for all non-major updates, so they never conflict with each other over pnpm-lock.yaml",
