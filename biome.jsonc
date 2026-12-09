@@ -16,8 +16,10 @@
     "bracketSpacing": true,
     "expand": "auto",
     "useEditorconfig": true,
+    // Only the languages we choose to format. Biome adds languages in minor releases (2.6 added
+    // YAML, Markdown and SCSS), which would otherwise fail format:check on a dependency bump.
     "includes": [
-      "**",
+      "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css}",
       "!**/node_modules",
       "!**/.next",
       "!**/.out",
@@ -58,8 +60,9 @@
         "useGoogleFontDisplay": "warn"
       }
     },
+    // Same reason as the formatter: lint only the languages we choose, not ones Biome adds later.
     "includes": [
-      "**",
+      "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css}",
       "!.sst/**",
       "!cdk.out/**",
       "!.next/**",
