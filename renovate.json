@@ -18,6 +18,13 @@
       "automergeType": "pr"
     },
     {
+      "description": "Biome's output can change in any release, so keep it pinned and in its own PR. A formatting change then fails only this PR instead of blocking every other update",
+      "matchPackageNames": ["@biomejs/biome"],
+      "rangeStrategy": "pin",
+      "groupName": "biome",
+      "groupSlug": "biome"
+    },
+    {
       "matchUpdateTypes": ["major"],
       "addLabels": ["major-update"],
       "automerge": false
