@@ -8,6 +8,16 @@
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "platformAutomerge": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the OpenNext version SST builds with. It's set in sst.config.ts, so Renovate can't see it otherwise",
+      "managerFilePatterns": ["/^sst\\.config\\.ts$/"],
+      "matchStrings": ["openNextVersion: '(?<currentValue>[^']+)'"],
+      "depNameTemplate": "@opennextjs/aws",
+      "datasourceTemplate": "npm"
+    }
+  ],
   "packageRules": [
     {
       "description": "One PR for all non-major updates, so they never conflict with each other over pnpm-lock.yaml",
@@ -23,6 +33,13 @@
       "rangeStrategy": "pin",
       "groupName": "biome",
       "groupSlug": "biome"
+    },
+    {
+      "description": "OpenNext only runs in the deploy job, after merge, so PR CI can't catch a break. Keep it in its own PR and merge it by hand",
+      "matchPackageNames": ["@opennextjs/aws"],
+      "groupName": "opennext",
+      "groupSlug": "opennext",
+      "automerge": false
     },
     {
       "matchUpdateTypes": ["major"],

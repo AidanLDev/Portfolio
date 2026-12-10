@@ -10,7 +10,7 @@ export default $config({
   },
   async run() {
     new sst.aws.Nextjs('MyWeb', {
-      openNextVersion: '4.0.1',
+      openNextVersion: '4.2.2',
       domain: {
         name: 'aidanlowson.com',
         aliases: ['www.aidanlowson.com'],
