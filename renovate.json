@@ -10,7 +10,15 @@
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": true,
-  "ignoreDeps": ["renovatebot/github-action"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 10am on monday"]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "addLabels": ["security"]
+  },
+  "osvVulnerabilityAlerts": true,
   "customManagers": [
     {
       "customType": "regex",
@@ -27,6 +35,12 @@
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-non-major"
+    },
+    {
+      "description": "Update the Playwright container image in deploy.yml together with @playwright/test, so the browsers in the image always match the test runner",
+      "matchPackageNames": ["@playwright/test", "playwright", "mcr.microsoft.com/playwright"],
+      "groupName": "playwright",
+      "groupSlug": "playwright"
     },
     {
       "description": "Biome's output can change in any release, so keep it pinned and in its own PR. A formatting change then fails only this PR instead of blocking every other update",
