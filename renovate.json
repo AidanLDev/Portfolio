@@ -7,7 +7,10 @@
   "schedule": ["before 10am on thursday"],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
+  "automerge": true,
+  "automergeType": "pr",
   "platformAutomerge": true,
+  "ignoreDeps": ["renovatebot/github-action"],
   "customManagers": [
     {
       "customType": "regex",
@@ -23,9 +26,7 @@
       "description": "One PR for all non-major updates, so they never conflict with each other over pnpm-lock.yaml",
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "all non-major dependencies",
-      "groupSlug": "all-non-major",
-      "automerge": true,
-      "automergeType": "pr"
+      "groupSlug": "all-non-major"
     },
     {
       "description": "Biome's output can change in any release, so keep it pinned and in its own PR. A formatting change then fails only this PR instead of blocking every other update",
@@ -35,22 +36,19 @@
       "groupSlug": "biome"
     },
     {
-      "description": "OpenNext only runs in the deploy job, after merge, so PR CI can't catch a break. Keep it in its own PR and merge it by hand",
+      "description": "OpenNext only runs in the deploy job, so PR CI can't test it. Its own PR keeps a bad version from holding up other updates; a failed deploy leaves the live site as it was",
       "matchPackageNames": ["@opennextjs/aws"],
       "groupName": "opennext",
-      "groupSlug": "opennext",
-      "automerge": false
+      "groupSlug": "opennext"
     },
     {
       "matchUpdateTypes": ["major"],
-      "addLabels": ["major-update"],
-      "automerge": false
+      "addLabels": ["major-update"]
     },
     {
       "matchPackageNames": ["next", "react", "react-dom"],
       "matchUpdateTypes": ["major"],
-      "addLabels": ["major-update", "framework-update"],
-      "automerge": false
+      "addLabels": ["major-update", "framework-update"]
     }
   ],
   "prConcurrentLimit": 5,
