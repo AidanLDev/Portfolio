@@ -1,13 +1,18 @@
 import type { ISkill, DatesUsedRange } from '@/interfaces/skillsInterfaces.types'
 
-const currentlyUsingText = 'Currently using at ProcessVision'
+const currentlyUsingText = 'Currently using at ONE FIIT'
+const processVisionText = '2.5 Years at ProcessVision'
 
 const contactPartnersExperienceRange: DatesUsedRange = [
   new Date('2018/02/01'),
   new Date('2020/12/01'),
 ]
 const daviesExperienceRange: DatesUsedRange = [new Date('2020/12/01'), new Date('2024/04/01')]
-const processVisionExperienceRange: DatesUsedRange = [new Date('2024/04/01'), new Date()]
+const processVisionExperienceRange: DatesUsedRange = [
+  new Date('2024/04/01'),
+  new Date('2026/12/01'),
+]
+const oneFiitExperienceRange: DatesUsedRange = [new Date('2026/12/01'), new Date()]
 
 export const frontEndSkills: ISkill[] = [
   {
@@ -16,15 +21,21 @@ export const frontEndSkills: ISkill[] = [
       contactPartnersExperienceRange,
       daviesExperienceRange,
       processVisionExperienceRange,
+      oneFiitExperienceRange,
     ],
     category: 'frontend',
-    experienceDetails: ['2 Years Contact Partners', '4 Years Davies', currentlyUsingText],
+    experienceDetails: [
+      '2 Years Contact Partners',
+      '4 Years Davies',
+      processVisionText,
+      currentlyUsingText,
+    ],
   },
   {
     skill: 'Next',
     datesUsed: [processVisionExperienceRange],
     category: 'frontend',
-    experienceDetails: [currentlyUsingText],
+    experienceDetails: [processVisionText],
   },
   {
     skill: 'Angular',
@@ -34,15 +45,15 @@ export const frontEndSkills: ISkill[] = [
   },
   {
     skill: 'TypeScript',
-    datesUsed: [daviesExperienceRange, processVisionExperienceRange],
+    datesUsed: [daviesExperienceRange, processVisionExperienceRange, oneFiitExperienceRange],
     category: 'frontend',
-    experienceDetails: ['4 Years at Davies', currentlyUsingText],
+    experienceDetails: ['4 Years at Davies', processVisionText, currentlyUsingText],
   },
   {
     skill: 'Redux (Toolkit)',
     datesUsed: [[new Date('2021/01/01'), new Date('2024/01/01')], processVisionExperienceRange],
     category: 'frontend',
-    experienceDetails: ['3 Years at Davies', currentlyUsingText],
+    experienceDetails: ['3 Years at Davies', processVisionText],
   },
   {
     skill: 'CSS (SASS/Tailwind)',
@@ -50,9 +61,15 @@ export const frontEndSkills: ISkill[] = [
       contactPartnersExperienceRange,
       daviesExperienceRange,
       processVisionExperienceRange,
+      oneFiitExperienceRange,
     ],
     category: 'frontend',
-    experienceDetails: ['2 Years at ContactPartners', '4 Years at Davies', currentlyUsingText],
+    experienceDetails: [
+      '2 Years at ContactPartners',
+      '4 Years at Davies',
+      processVisionText,
+      'Currently using Tailwind at ONE FIIT',
+    ],
   },
   {
     skill: 'Testing (Jest/Cypress/Playwright)',
@@ -60,18 +77,24 @@ export const frontEndSkills: ISkill[] = [
       [new Date('2019/01/01'), new Date('2020/01/01')],
       [new Date('2022/01/01'), new Date('2024/01/01')],
       processVisionExperienceRange,
+      oneFiitExperienceRange,
     ],
     category: 'frontend',
-    experienceDetails: ['1 Year at ContactPartners', '2 Years at Davies', currentlyUsingText],
+    experienceDetails: [
+      '1 Year at ContactPartners',
+      '2 Years at Davies',
+      processVisionText,
+      'Currently using Jest at ONE FIIT',
+    ],
   },
 ]
 
 export const backendSkills: ISkill[] = [
   {
     skill: 'Node.js (Koa/Express)',
-    datesUsed: [daviesExperienceRange, processVisionExperienceRange],
+    datesUsed: [daviesExperienceRange, processVisionExperienceRange, oneFiitExperienceRange],
     category: 'backend',
-    experienceDetails: ['4 Years at Davies', currentlyUsingText],
+    experienceDetails: ['4 Years at Davies', processVisionText, currentlyUsingText],
   },
   {
     skill: 'C# / .NET',
@@ -80,26 +103,36 @@ export const backendSkills: ISkill[] = [
     experienceDetails: ['3 Years at Davies'],
   },
   {
-    skill: 'GraphQL (AppSync)',
-    datesUsed: [processVisionExperienceRange],
+    skill: 'GraphQL',
+    datesUsed: [processVisionExperienceRange, oneFiitExperienceRange],
     category: 'backend',
-    experienceDetails: [currentlyUsingText],
+    experienceDetails: ['2.5 Years with AppSync at ProcessVision', currentlyUsingText],
   },
   {
     skill: 'SQL (MS SQL / PostgreSQL / MySQL)',
-    datesUsed: [contactPartnersExperienceRange, daviesExperienceRange],
+    datesUsed: [contactPartnersExperienceRange, daviesExperienceRange, oneFiitExperienceRange],
     category: 'backend',
-    experienceDetails: ['2 Years at ContactPartners', '4 Years at Davies'],
+    experienceDetails: [
+      '2 Years at ContactPartners',
+      '4 Years at Davies',
+      'Currently using PostgreSQL at ONE FIIT',
+    ],
+  },
+  {
+    skill: 'Prisma',
+    datesUsed: [oneFiitExperienceRange],
+    category: 'backend',
+    experienceDetails: ['Currently using with PostgreSQL at ONE FIIT'],
   },
   {
     skill: 'DynamoDB',
     datesUsed: [processVisionExperienceRange],
     category: 'backend',
-    experienceDetails: [currentlyUsingText],
+    experienceDetails: [processVisionText],
   },
   {
     skill: 'Python',
-    datesUsed: [[new Date('2024/06/01'), new Date()]],
+    datesUsed: [[new Date('2024/06/01'), new Date('2026/12/01')]],
     category: 'backend',
     experienceDetails: ['Used for ML image processing at ProcessVision'],
   },
@@ -117,7 +150,7 @@ export const devOpsSkills: ISkill[] = [
     experienceDetails: [
       '2 Years DevOps at ContactPartners',
       '4 Years AWS-hosted systems at Davies',
-      currentlyUsingText,
+      processVisionText,
     ],
   },
   {
@@ -128,9 +161,9 @@ export const devOpsSkills: ISkill[] = [
   },
   {
     skill: 'Docker',
-    datesUsed: [[new Date('2019/01/01'), new Date('2024/04/01')]],
+    datesUsed: [[new Date('2019/01/01'), new Date('2024/04/01')], oneFiitExperienceRange],
     category: 'devops',
-    experienceDetails: ['Used across DevOps & backend workflows'],
+    experienceDetails: ['Used across DevOps & backend workflows', currentlyUsingText],
   },
   {
     skill: 'Linux (Arch / Ubuntu)',
@@ -138,6 +171,7 @@ export const devOpsSkills: ISkill[] = [
       contactPartnersExperienceRange,
       daviesExperienceRange,
       processVisionExperienceRange,
+      oneFiitExperienceRange,
     ],
     category: 'devops',
     experienceDetails: [
@@ -152,6 +186,7 @@ export const devOpsSkills: ISkill[] = [
       contactPartnersExperienceRange,
       daviesExperienceRange,
       processVisionExperienceRange,
+      oneFiitExperienceRange,
     ],
     category: 'devops',
     experienceDetails: ['Version control across all roles', currentlyUsingText],
