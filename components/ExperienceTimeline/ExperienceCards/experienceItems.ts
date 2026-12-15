@@ -2,12 +2,26 @@ import type { ITimelineItem } from '@/interfaces/timelineInterfaces.types'
 
 export const experienceItems: ITimelineItem[] = [
   {
+    roleName: 'Senior Fullstack Engineer',
+    companyName: 'ONE FIIT',
+    startDate: 'December 2026',
+    endDate: 'Present',
+    description:
+      "Building the 'fitness operating system' behind the FIIT connected training app, hybrid studio/gym app and trainer portal, powering experiences for brands such as HYROX, The Gym Group and Women's Health.",
+    bullets: [
+      'Building GraphQL APIs with Node.js, TypeScript, Prisma and PostgreSQL, running in Docker.',
+      'Developing greenfield React frontend micro-apps styled with Tailwind and tested with Jest.',
+      'Taking features from idea to production and shipping daily, using AI developer tools like Claude Code and Cursor across development, testing and documentation.',
+    ],
+    link: 'https://onefiit.com/',
+  },
+  {
     roleName: 'Full Stack Developer',
     companyName: 'Process Vision',
     startDate: 'April 2024',
-    endDate: 'Present',
+    endDate: 'December 2026',
     description:
-      'Developing and maintaining Next.js Portal for managing IoT devices and integrating with AWS services.',
+      'Developed and maintained a Next.js portal for managing IoT devices, integrated with AWS services.',
     bullets: [
       'Reduced page load times by 90% through client side caching with Redux Toolkit and reducing GraphQL query sizes.',
       'Implemented e2e testing strategy with Cypress, reducing bugs.',
